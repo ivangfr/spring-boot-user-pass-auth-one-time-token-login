@@ -27,12 +27,11 @@ class DatabaseInitializerTest {
   void runWhenDatabaseEmptyCreatesAdmin() {
     given(userService.existsByUsername("admin")).willReturn(false);
     given(userService.registerUser(eq("admin"), eq("admin"), eq("admin@moviesapp.com")))
-        .willAnswer(
-            invocation -> {
-              User user = new User("admin", "encoded_admin", "admin@moviesapp.com", "ADMIN");
-              user.setId(1L);
-              return user;
-            });
+        .willAnswer(invocation -> {
+          User user = new User("admin", "encoded_admin", "admin@moviesapp.com", "ADMIN");
+          user.setId(1L);
+          return user;
+        });
 
     databaseInitializer.run();
 

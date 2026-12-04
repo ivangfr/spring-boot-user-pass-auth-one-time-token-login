@@ -14,19 +14,18 @@ public class SecurityConfig {
 
   @Bean
   SecurityFilterChain securityFilterChain(HttpSecurity http) {
-    return http.authorizeHttpRequests(
-            requests ->
-                requests
-                    .requestMatchers(HttpMethod.GET, "/users")
-                    .hasAuthority(Authorities.ADMIN)
-                    .requestMatchers(HttpMethod.GET, "/movies")
-                    .hasAnyAuthority(Authorities.ADMIN, Authorities.USER)
-                    .requestMatchers(HttpMethod.GET, "/", "/register", "/check-email", "/error")
-                    .permitAll()
-                    .requestMatchers(HttpMethod.POST, "/perform-registration")
-                    .permitAll()
-                    .anyRequest()
-                    .authenticated())
+    return http.authorizeHttpRequests(requests ->
+            requests
+                .requestMatchers(HttpMethod.GET, "/users")
+                .hasAuthority(Authorities.ADMIN)
+                .requestMatchers(HttpMethod.GET, "/movies")
+                .hasAnyAuthority(Authorities.ADMIN, Authorities.USER)
+                .requestMatchers(HttpMethod.GET, "/", "/register", "/check-email", "/error")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/perform-registration")
+                .permitAll()
+                .anyRequest()
+                .authenticated())
         .formLogin(Customizer.withDefaults())
         .oneTimeTokenLogin(Customizer.withDefaults())
         .logout(logout -> logout.logoutSuccessUrl("/"))

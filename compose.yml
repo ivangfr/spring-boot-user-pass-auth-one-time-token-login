@@ -1,7 +1,7 @@
 services:
 
   postgres:
-    image: 'postgres:18.4'
+    image: 'postgres:19.0'
     container_name: 'postgres'
     ports:
       - '5432:5432'
@@ -16,7 +16,7 @@ services:
       retries: 5
 
   mailpit:
-    image: 'axllent/mailpit:v1.31.0'
+    image: 'axllent/mailpit:v1.34.1'
     container_name: 'mailpit'
     ports:
       - '1025:1025'

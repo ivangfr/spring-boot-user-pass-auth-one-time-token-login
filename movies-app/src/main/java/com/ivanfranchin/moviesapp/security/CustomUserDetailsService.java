@@ -21,10 +21,9 @@ public class CustomUserDetailsService implements UserDetailsService {
     User user =
         userRepository
             .findByUsername(username)
-            .orElseThrow(
-                () ->
-                    new UsernameNotFoundException(
-                        "User with username %s not found".formatted(username)));
+            .orElseThrow(() ->
+                new UsernameNotFoundException(
+                    "User with username %s not found".formatted(username)));
 
     List<SimpleGrantedAuthority> authorities =
         Collections.singletonList(new SimpleGrantedAuthority(user.getAuthority()));
