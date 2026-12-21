@@ -75,7 +75,7 @@ flowchart LR
 - In a terminal, navigate to `spring-boot-user-pass-auth-one-time-token-login` root folder;
 - Run the following command to start Compose containers:
   ```bash
-  podman compose up -d
+  docker compose up -d
   ```
 
 ## Running movies-app using Maven
@@ -113,7 +113,7 @@ flowchart LR
 
 - **Postgres**
   ```bash
-  podman exec -it postgres psql -U postgres -d userdb
+  docker exec -it postgres psql -U postgres -d userdb
   \dt
   select * from users;
   ```
@@ -123,7 +123,7 @@ flowchart LR
 - To stop `movies-app`, go to the terminal where it's running and press `Ctrl+C`;
 - To stop and remove Compose containers, network, and volumes, go to a terminal and, inside `spring-boot-user-pass-auth-one-time-token-login` root folder, run the command below:
   ```bash
-  podman compose down -v
+  docker compose down -v
   ```
 
 ## Running Tests
