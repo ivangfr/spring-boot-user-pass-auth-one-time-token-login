@@ -20,7 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(MoviesAppController.class)
 @Import(SecurityConfig.class)
-class SecurityAuthorizationTest {
+class SecurityAuthorizationTests {
 
   @Autowired private MockMvc mockMvc;
 
