@@ -19,7 +19,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(EmailService.class)
-class EmailServiceTest {
+class EmailServiceTests {
 
   @MockitoBean private JavaMailSender mailSender;
 

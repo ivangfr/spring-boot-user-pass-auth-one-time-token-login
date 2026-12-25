@@ -17,7 +17,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(DatabaseInitializer.class)
-class DatabaseInitializerTest {
+class DatabaseInitializerTests {
 
   @MockitoBean private UserService userService;
 

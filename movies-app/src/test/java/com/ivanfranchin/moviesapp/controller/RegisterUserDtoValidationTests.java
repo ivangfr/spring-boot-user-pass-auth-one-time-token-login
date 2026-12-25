@@ -10,7 +10,7 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class RegisterUserDtoValidationTest {
+class RegisterUserDtoValidationTests {
 
   private Validator validator;
 

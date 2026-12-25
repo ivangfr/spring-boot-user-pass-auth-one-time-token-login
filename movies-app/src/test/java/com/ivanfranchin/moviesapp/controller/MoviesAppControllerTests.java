@@ -24,7 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(MoviesAppController.class)
 @AutoConfigureMockMvc(addFilters = false)
-class MoviesAppControllerTest {
+class MoviesAppControllerTests {
 
   @Autowired private MockMvc mockMvc;
 
